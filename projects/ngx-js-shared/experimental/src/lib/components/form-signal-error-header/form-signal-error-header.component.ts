@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, viewChild } from '@angular/core';
 import { FieldTree } from '@angular/forms/signals';
 import { AlertComponent } from 'ngx-js-shared';
 
@@ -15,6 +15,11 @@ export class FormSignalErrorHeaderComponent<T> {
     input.required<FieldTree<T>>();
   readonly errorMessage =
     input<string>();
+
+  /* istanbul ignore start */
+  readonly alert =
+    viewChild(AlertComponent);
+  /* istanbul ignore stop */
 
   private readonly formErrorCount =
     computed(() => {
@@ -43,4 +48,9 @@ export class FormSignalErrorHeaderComponent<T> {
 
   protected readonly formInvalid =
     computed(() => this.formErrorCount() > 0);
+
+  focus() {
+    setTimeout(() =>
+      this.alert()?.focus());
+  }
 }

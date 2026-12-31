@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, input, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-alert',
@@ -17,4 +17,13 @@ export class AlertComponent {
   readonly alertClass =
     computed(() =>
       `alert ${this.alertType()}`);
+
+  /* istanbul ignore start */
+  readonly alert =
+    viewChild.required<ElementRef>('alert');
+  /* istanbul ignore stop */
+
+  focus() {
+    this.alert().nativeElement.focus();
+  }
 }

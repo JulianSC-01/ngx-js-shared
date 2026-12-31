@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { FocusService } from '../../services/focus.service';
 import { FormHelper } from '../../util/form.helper';
 import { AlertComponent } from '../alert/alert.component';
 
@@ -13,9 +12,6 @@ import { AlertComponent } from '../alert/alert.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FormErrorHeaderComponent {
-  private readonly focusService =
-    inject(FocusService);
-
   readonly errorFormGroup =
     input<FormGroup<any>>();
   readonly errorMessage =
@@ -23,6 +19,11 @@ export class FormErrorHeaderComponent {
 
   readonly errorCountMessage =
     signal<string>('');
+
+  /* istanbul ignore start */
+  readonly alert =
+    viewChild(AlertComponent);
+  /* istanbul ignore stop */
 
   clearErrors() {
     this.errorCountMessage.set('');
@@ -36,9 +37,12 @@ export class FormErrorHeaderComponent {
       this.errorCountMessage.set(
         FormHelper.getErrorCountMessage(formGroup));
 
-      if (this.errorCountMessage()) {
-        this.focusService.focusErrorHeader();
-      }
+      this.focus();
     }
+  }
+
+  focus() {
+    setTimeout(() =>
+      this.alert()?.focus());
   }
 }

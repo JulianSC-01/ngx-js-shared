@@ -3,7 +3,6 @@ import {
   ElementRef, inject, input, untracked, viewChild
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { FocusService } from '../../services/focus.service';
 
 @Component({
   selector: 'app-page-header',
@@ -12,8 +11,6 @@ import { FocusService } from '../../services/focus.service';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PageHeaderComponent {
-  private readonly focusService =
-    inject(FocusService);
   private readonly titleService =
     inject(Title);
 
@@ -28,7 +25,7 @@ export class PageHeaderComponent {
   constructor() {
     afterNextRender({
       read: () => {
-        this.focusService.focusMainHeader();
+        this.focus();
       }
     });
 
@@ -43,5 +40,9 @@ export class PageHeaderComponent {
           headerElement.textContent.trim() :
           this.pageTitle());
     });
+  }
+
+  focus() {
+    this.header().nativeElement.focus();
   }
 }

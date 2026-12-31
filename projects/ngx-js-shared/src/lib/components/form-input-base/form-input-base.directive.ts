@@ -68,6 +68,10 @@ export abstract class FormInputBaseDirective
       });
   }
 
+  focus() {
+    this.input().nativeElement.focus();
+  }
+
   registerOnChange(fn: (val: any) => void) {
     this._onChange = fn;
   }

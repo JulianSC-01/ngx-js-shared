@@ -82,6 +82,18 @@ describe('FormInputSelectComponent', () => {
       toBe(true);
   });
 
+  test('should focus', () => {
+    const input =
+      component.input().nativeElement;
+
+    vi.spyOn(input, 'focus');
+
+    component.focus();
+
+    expect(input.focus).
+      toHaveBeenCalledOnce();
+  });
+
   test('should write value', () => {
     component.writeValue('02');
 

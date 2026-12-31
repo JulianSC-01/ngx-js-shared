@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy, Component, ElementRef, signal,
+  viewChild, viewChildren
+} from '@angular/core';
 import { applyEach, form, FormField, FormRoot, max, min, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
-import { AlertComponent, FocusService, PageHeaderComponent } from 'ngx-js-shared';
+import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';
 import {
   FormSignalErrorHeaderComponent, FormSignalInputNumberComponent,
   FormSignalInputSelectComponent, FormSignalInputTextComponent
@@ -38,9 +41,6 @@ interface SignalForm {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppFormSignalsComponent {
-  private readonly focusService =
-    inject(FocusService);
-
   private readonly signalFormModel =
     this.createSignalFormModel();
   public readonly signalForm =
@@ -48,6 +48,15 @@ export class AppFormSignalsComponent {
 
   public readonly formSelectElements =
     signal(['01', '02', '03']);
+
+  public readonly addButton =
+    viewChild.required<ElementRef>(
+      'addButton');
+  public readonly errorHeader =
+    viewChild.required(
+      FormSignalErrorHeaderComponent<SignalForm>);
+  public readonly textFields =
+    viewChildren(FormSignalInputTextComponent);
 
   private createSignalFormModel() {
     return signal<SignalForm>({
@@ -82,7 +91,7 @@ export class AppFormSignalsComponent {
             alert('Form submitted successfully!');
           },
           onInvalid: () => {
-            this.focusService.focusErrorHeader();
+            this.errorHeader().focus();
           }
         }
       }
@@ -97,8 +106,11 @@ export class AppFormSignalsComponent {
       })
     );
 
-    this.focusService.focusElement(
-      `#formArrayText${this.signalForm.formArray.length - 1}`);
+    setTimeout(() => {
+      this.textFields().slice(1).find(
+        textField => textField.inputId() ===
+          `formArrayText${this.signalForm.formArray.length - 1}`)!.focus();
+    });
   }
 
   public removeArrayElement(index: number) {
@@ -110,6 +122,6 @@ export class AppFormSignalsComponent {
       })
     );
 
-    this.focusService.focusElement('#addButton');
+    this.addButton().nativeElement.focus();
   }
 }

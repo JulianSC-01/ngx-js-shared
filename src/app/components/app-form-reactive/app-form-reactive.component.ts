@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy, Component, ElementRef, inject, signal,
+  viewChild, viewChildren
+} from '@angular/core';
 import { FormArray, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {
-  FocusService, FormA11yDirective, FormErrorHeaderComponent, FormInputNumberComponent,
+  FormA11yDirective, FormErrorHeaderComponent, FormInputNumberComponent,
   FormInputSelectComponent, FormInputTextComponent, PageHeaderComponent
 } from 'ngx-js-shared';
 
@@ -30,8 +33,6 @@ interface ReactiveForm {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppFormReactiveComponent {
-  private readonly focusService =
-    inject(FocusService);
   private readonly formBuilder =
     inject(FormBuilder);
 
@@ -47,6 +48,12 @@ export class AppFormReactiveComponent {
       'min' : 'Error: Field must be greater than or equal to 0',
       'max' : 'Error: Field must be less than or equal to 99'
   });
+
+  public readonly addButton =
+    viewChild.required<ElementRef>(
+      'addButton');
+  public readonly textFields =
+    viewChildren(FormInputTextComponent);
 
   private createReactiveForm() {
     return this.formBuilder.
@@ -84,13 +91,17 @@ export class AppFormReactiveComponent {
 
     this.formArray.push(formArrayElement);
 
-    this.focusService.focusElement(
-      `#formArrayText${this.formArray.length - 1}`);
+    setTimeout(() => {
+      this.textFields().slice(1).find(
+        textField => textField.inputId() ===
+          `formArrayText${this.formArray.length - 1}`)!.focus();
+    });
   }
 
   removeArrayElement(index: number) {
     this.formArray.removeAt(index);
-    this.focusService.focusElement('#addButton');
+
+    this.addButton().nativeElement.focus();
   }
 
   submit() {

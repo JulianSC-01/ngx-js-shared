@@ -1,4 +1,4 @@
-import { booleanAttribute, computed, Directive, inject, input, model } from '@angular/core';
+import { booleanAttribute, computed, Directive, ElementRef, inject, input, model, viewChild } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 
 @Directive()
@@ -31,9 +31,18 @@ export abstract class FormSignalInputBaseDirective {
     computed(() =>
       this.invalid() && this.touched());
 
+  /* istanbul ignore start */
+  readonly input =
+    viewChild.required<ElementRef>('input');
+  /* istanbul ignore stop */
+
   abstract controlChanged(event : Event): void;
 
   controlTouched() {
     this.touched.set(true);
+  }
+
+  focus() {
+    this.input().nativeElement.focus();
   }
 }
