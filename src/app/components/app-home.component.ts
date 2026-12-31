@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';
 
@@ -9,8 +9,7 @@ import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';
     RouterLink
   ],
   selector: 'app-home',
-  templateUrl: './app-home.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-home.component.html'
 })
 export class AppHomeComponent {
 }

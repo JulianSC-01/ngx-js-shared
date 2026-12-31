@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-form-input-select',
-  templateUrl: './app-form-input-select.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-form-input-select.component.html'
 })
 export class AppFormInputSelectComponent {
 }

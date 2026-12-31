@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageHeaderComponent, SpinnerComponent } from 'ngx-js-shared';
 
@@ -9,8 +9,7 @@ import { PageHeaderComponent, SpinnerComponent } from 'ngx-js-shared';
     RouterLink
   ],
   selector: 'app-app-spinner',
-  templateUrl: './app-spinner.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-spinner.component.html'
 })
 export class AppSpinnerComponent {
 }

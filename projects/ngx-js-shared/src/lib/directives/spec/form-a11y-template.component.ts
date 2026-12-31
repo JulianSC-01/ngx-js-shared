@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, signal, viewChild } from "@angular/core";
+import { Component, input, signal, viewChild } from "@angular/core";
 import { FormsModule, NgForm } from "@angular/forms";
 import { FormErrorHeaderComponent } from "../../components/form-error-header/form-error-header.component";
 import { FormInputTextComponent } from "../../components/form-input-text/form-input-text.component";
@@ -32,8 +32,7 @@ import { FormA11yDirective } from "../form-a11y.directive";
         type="submit">
         Submit
       </button>
-    </form>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </form>`
 })
 export class FormA11yTemplateHostComponent {
   public readonly formErrorHeader =

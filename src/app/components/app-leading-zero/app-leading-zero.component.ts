@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { FormInputNumberComponent, FormInputSelectComponent, LeadingZeroPipe, PageHeaderComponent } from 'ngx-js-shared';
@@ -13,8 +13,7 @@ import { FormInputNumberComponent, FormInputSelectComponent, LeadingZeroPipe, Pa
     RouterLink
   ],
   selector: 'app-app-leading-zero',
-  templateUrl: './app-leading-zero.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-leading-zero.component.html'
 })
 export class AppLeadingZeroComponent {
   inputNumber =

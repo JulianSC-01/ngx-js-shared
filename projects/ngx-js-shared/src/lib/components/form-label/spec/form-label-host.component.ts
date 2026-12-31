@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { FormLabelComponent } from "../form-label.component";
 
 @Component({
@@ -12,8 +12,7 @@ import { FormLabelComponent } from "../form-label.component";
       [labelInvisible]="labelInvisible()"
       [labelRequired]="labelRequired()">
       Label content
-    </app-form-label>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </app-form-label>`
 })
 export class FormLabelHostComponent {
   protected readonly labelControlId =

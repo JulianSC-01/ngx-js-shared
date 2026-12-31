@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, input, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, input, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-alert',
   styleUrl: './alert.component.css',
-  templateUrl: './alert.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './alert.component.html'
 })
 export class AlertComponent {
   readonly alertId =

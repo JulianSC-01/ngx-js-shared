@@ -1,9 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-form-sub-label',
-  templateUrl: './app-form-label.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-form-label.component.html'
 })
 export class AppFormLabelComponent {
 }

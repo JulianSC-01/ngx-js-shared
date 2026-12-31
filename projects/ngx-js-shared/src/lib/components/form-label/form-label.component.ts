@@ -1,10 +1,9 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-form-label',
   styleUrl: './form-label.component.css',
-  templateUrl: './form-label.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-label.component.html'
 })
 export class FormLabelComponent {
   readonly labelControlId =

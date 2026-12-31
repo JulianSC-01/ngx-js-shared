@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from "@angular/core";
+import { Component, inject, input } from "@angular/core";
 import { FormControl, FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { FormErrorHeaderComponent } from "../../components/form-error-header/form-error-header.component";
 import { FormInputTextComponent } from "../../components/form-input-text/form-input-text.component";
@@ -34,8 +34,7 @@ export interface TestReactiveForm {
         type="submit">
         Submit
       </button>
-    </form>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </form>`
 })
 export class FormA11yReactiveHostComponent {
   private readonly formBuilder =

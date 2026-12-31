@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Field } from '@angular/forms/signals';
 
 @Component({
   selector: 'app-form-signal-error-feedback',
-  templateUrl: './form-signal-error-feedback.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-signal-error-feedback.component.html'
 })
 export class FormSignalErrorFeedbackComponent<T> {
   readonly errorFormField =

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { FormInputTextComponent } from "../form-input-text.component";
 
@@ -19,8 +19,7 @@ import { FormInputTextComponent } from "../form-input-text.component";
       [inputPlaceholder]="inputPlaceholder()"
       [inputReadOnly]="inputReadOnly()"
       [inputSize]="inputSize()">
-    </app-form-input-text>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </app-form-input-text>`
 })
 export class FormInputTextHostComponent {
   protected readonly inputErrorMessageId =

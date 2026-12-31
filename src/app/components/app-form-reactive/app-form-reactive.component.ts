@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild, viewChildren } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild, viewChildren } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {
@@ -26,8 +26,7 @@ interface ReactiveForm {
     RouterOutlet
   ],
   selector: 'app-form-reactive',
-  templateUrl: './app-form-reactive.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-form-reactive.component.html'
 })
 export class AppFormReactiveComponent {
   private readonly formBuilder =

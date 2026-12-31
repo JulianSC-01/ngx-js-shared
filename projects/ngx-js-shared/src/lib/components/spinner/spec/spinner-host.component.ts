@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { SpinnerComponent } from "../spinner.component";
 
 @Component({
@@ -15,8 +15,7 @@ import { SpinnerComponent } from "../spinner.component";
       <span id="spinnerLabel">
         Loading...
       </span>
-    </app-spinner>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </app-spinner>`
 })
 export class SpinnerHostComponent {
   protected readonly spinnerAccessibleText =

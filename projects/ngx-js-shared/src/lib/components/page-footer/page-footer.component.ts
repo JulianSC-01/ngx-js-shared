@@ -1,10 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-page-footer',
   styleUrl: './page-footer.component.css',
-  templateUrl: './page-footer.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './page-footer.component.html'
 })
 export class PageFooterComponent {
   readonly buildDate =

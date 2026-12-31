@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';
 
@@ -9,8 +9,7 @@ import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';
     RouterLink
   ],
   selector: 'app-app-alert',
-  templateUrl: './app-alert.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-alert.component.html'
 })
 export class AppAlertComponent {
   readonly dangerAlert =

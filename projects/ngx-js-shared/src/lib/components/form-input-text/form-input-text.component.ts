@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
+import { Component, input, numberAttribute } from '@angular/core';
 import { FormErrorFeedbackComponent } from '../form-error-feedback/form-error-feedback.component';
 import { FormInputBaseDirective } from '../form-input-base/form-input-base.directive';
 import { FormLabelComponent } from '../form-label/form-label.component';
@@ -9,8 +9,7 @@ import { FormLabelComponent } from '../form-label/form-label.component';
     FormLabelComponent
   ],
   selector: 'app-form-input-text',
-  templateUrl: './form-input-text.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-input-text.component.html'
 })
 export class FormInputTextComponent
   extends FormInputBaseDirective {

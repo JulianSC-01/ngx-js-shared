@@ -1,4 +1,4 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { FormErrorFeedbackComponent } from '../form-error-feedback/form-error-feedback.component';
 import { FormInputBaseDirective } from '../form-input-base/form-input-base.directive';
 import { FormLabelComponent } from '../form-label/form-label.component';
@@ -11,8 +11,7 @@ const DEFAULT_EMPTY_OPTION_TEXT = 'Select';
     FormLabelComponent
   ],
   selector: 'app-form-input-select',
-  templateUrl: './form-input-select.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-input-select.component.html'
 })
 export class FormInputSelectComponent
   extends FormInputBaseDirective {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild, viewChildren } from '@angular/core';
+import { Component, ElementRef, signal, viewChild, viewChildren } from '@angular/core';
 import { applyEach, form, FormField, FormRoot, max, min, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';
@@ -34,8 +34,7 @@ interface SignalForm {
     RouterLink
   ],
   selector: 'app-form-signals',
-  templateUrl: './app-form-signals.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-form-signals.component.html'
 })
 export class AppFormSignalsComponent {
   private readonly signalFormModel =

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, viewChild } from '@angular/core';
+import { Component, computed, input, viewChild } from '@angular/core';
 import { FieldTree } from '@angular/forms/signals';
 import { AlertComponent } from 'ngx-js-shared';
 
@@ -7,8 +7,7 @@ import { AlertComponent } from 'ngx-js-shared';
     AlertComponent
   ],
   selector: 'app-form-signal-error-header',
-  templateUrl: './form-signal-error-header.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-signal-error-header.component.html'
 })
 export class FormSignalErrorHeaderComponent<T> {
   readonly errorFormRoot =

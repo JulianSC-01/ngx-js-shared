@@ -1,4 +1,4 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { booleanAttribute, Component, input, model } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { FormLabelComponent } from 'ngx-js-shared';
 import { FormSignalErrorFeedbackComponent } from '../form-signal-error-feedback/form-signal-error-feedback.component';
@@ -12,8 +12,7 @@ const DEFAULT_EMPTY_OPTION_TEXT = 'Select';
     FormSignalErrorFeedbackComponent
   ],
   selector: 'app-form-signal-input-select',
-  templateUrl: './form-signal-input-select.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-signal-input-select.component.html'
 })
 export class FormSignalInputSelectComponent
   extends FormSignalInputBaseDirective

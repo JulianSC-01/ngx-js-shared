@@ -1,5 +1,6 @@
 import {
-  afterNextRender, ChangeDetectionStrategy, Component, effect,
+  afterNextRender,
+  Component, effect,
   ElementRef, inject, input, untracked, viewChild
 } from '@angular/core';
 import { Title } from '@angular/platform-browser';
@@ -7,8 +8,7 @@ import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-page-header',
   styleUrl: './page-header.component.css',
-  templateUrl: './page-header.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './page-header.component.html'
 })
 export class PageHeaderComponent {
   private readonly titleService =

@@ -1,4 +1,4 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 const SPINNER_BORDER = 'spinner-border';
 const SPINNER_BORDER_SM = 'spinner-border-sm';
@@ -8,8 +8,7 @@ const SPINNER_GROW_SM = 'spinner-grow-sm';
 
 @Component({
   selector: 'app-spinner',
-  templateUrl: './spinner.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './spinner.component.html'
 })
 export class SpinnerComponent {
   readonly spinnerAccessibleText =

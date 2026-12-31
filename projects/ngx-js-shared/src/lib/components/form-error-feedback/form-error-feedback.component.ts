@@ -1,5 +1,5 @@
 import { KeyValuePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { AbstractControl, ValidationErrors } from '@angular/forms';
 import { FormHelper } from '../../util/form.helper';
 
@@ -8,8 +8,7 @@ import { FormHelper } from '../../util/form.helper';
     KeyValuePipe
   ],
   selector: 'app-form-error-feedback',
-  templateUrl: './form-error-feedback.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-error-feedback.component.html'
 })
 export class FormErrorFeedbackComponent
   implements OnInit {

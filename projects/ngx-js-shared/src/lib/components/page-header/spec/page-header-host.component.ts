@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { Component, input } from "@angular/core";
 import { PageHeaderComponent } from "../page-header.component";
 
 @Component({
@@ -10,8 +10,7 @@ import { PageHeaderComponent } from "../page-header.component";
     <app-page-header
       [pageTitle]="pageTitle()">
       Page header
-    </app-page-header>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </app-page-header>`
 })
 export class PageHeaderHostComponent {
   protected readonly pageTitle =

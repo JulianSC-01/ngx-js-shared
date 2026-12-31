@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, model, numberAttribute } from '@angular/core';
+import { Component, input, model, numberAttribute } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { FormLabelComponent } from 'ngx-js-shared';
 import { FormSignalErrorFeedbackComponent } from '../form-signal-error-feedback/form-signal-error-feedback.component';
@@ -10,8 +10,7 @@ import { FormSignalInputBaseDirective } from '../form-signal-input-base/form-sig
     FormSignalErrorFeedbackComponent
   ],
   selector: 'app-form-signal-input-number',
-  templateUrl: './form-signal-input-number.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-signal-input-number.component.html'
 })
 export class FormSignalInputNumberComponent
   extends FormSignalInputBaseDirective

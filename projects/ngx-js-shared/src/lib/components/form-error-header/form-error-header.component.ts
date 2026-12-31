@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, signal, viewChild } from '@angular/core';
+import { Component, input, signal, viewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormHelper } from '../../util/form.helper';
 import { AlertComponent } from '../alert/alert.component';
@@ -8,8 +8,7 @@ import { AlertComponent } from '../alert/alert.component';
     AlertComponent
   ],
   selector: 'app-form-error-header',
-  templateUrl: './form-error-header.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './form-error-header.component.html'
 })
 export class FormErrorHeaderComponent {
   readonly errorFormGroup =

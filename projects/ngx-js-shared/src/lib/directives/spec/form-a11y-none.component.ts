@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from "@angular/core";
+import { Component } from "@angular/core";
 import { FormA11yDirective } from "../form-a11y.directive";
 
 @Component({
@@ -10,8 +10,7 @@ import { FormA11yDirective } from "../form-a11y.directive";
     <form
       appFormA11y
       autocomplete="off">
-    </form>`,
-  changeDetection: ChangeDetectionStrategy.OnPush
+    </form>`
 })
 export class FormA11yNoneHostComponent {
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageHeaderComponent } from 'ngx-js-shared';
 
@@ -8,8 +8,7 @@ import { PageHeaderComponent } from 'ngx-js-shared';
     RouterLink
   ],
   selector: 'app-app-page-header',
-  templateUrl: './app-page-header.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-page-header.component.html'
 })
 export class AppPageHeaderComponent {
 }

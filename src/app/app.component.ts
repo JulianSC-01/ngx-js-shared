@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { PageFooterComponent } from 'ngx-js-shared';
 
@@ -8,8 +8,7 @@ import { PageFooterComponent } from 'ngx-js-shared';
     RouterOutlet
   ],
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app.component.html'
 })
 export class AppComponent {
 }

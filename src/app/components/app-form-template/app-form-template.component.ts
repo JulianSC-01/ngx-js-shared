@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {
@@ -19,8 +19,7 @@ import {
     RouterOutlet
   ],
   selector: 'app-form-template',
-  templateUrl: './app-form-template.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  templateUrl: './app-form-template.component.html'
 })
 export class AppFormTemplateComponent {
   public formTextValue =
