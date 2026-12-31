@@ -106,16 +106,17 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/ngx-js-shared/ng-package.json"
+            "tsConfig": "projects/ngx-js-shared/tsconfig.lib.json",
+            "outputPath": "dist/ngx-js-shared"
           },
           "configurations": {
             "production": {
               "tsConfig": "projects/ngx-js-shared/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ngx-js-shared/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"

@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy, Component, ElementRef, inject, signal,
-  viewChild, viewChildren
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild, viewChildren } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import {

@@ -4,6 +4,10 @@ This sample application demonstrates the common components contained in the JSSh
 
 ## Change Log
 
+2026-12-31 (22.0.0)
+
+- Upgrade to Angular 22
+
 2026-10-27 (21.0.2)
 
 - Update npm dependencies including audit fixes

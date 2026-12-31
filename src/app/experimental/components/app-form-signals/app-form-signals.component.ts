@@ -1,7 +1,4 @@
-import {
-  ChangeDetectionStrategy, Component, ElementRef, signal,
-  viewChild, viewChildren
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, signal, viewChild, viewChildren } from '@angular/core';
 import { applyEach, form, FormField, FormRoot, max, min, required } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { AlertComponent, PageHeaderComponent } from 'ngx-js-shared';

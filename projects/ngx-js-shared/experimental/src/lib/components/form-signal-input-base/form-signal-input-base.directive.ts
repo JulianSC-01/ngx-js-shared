@@ -1,4 +1,4 @@
-import { booleanAttribute, computed, Directive, ElementRef, inject, input, model, viewChild } from '@angular/core';
+import { booleanAttribute, computed, Directive, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 
 @Directive()
@@ -21,11 +21,12 @@ export abstract class FormSignalInputBaseDirective {
       transform: booleanAttribute
     });
 
-  readonly touched = model(false);
-
   readonly disabled = input(false);
   readonly invalid  = input(false);
   readonly required = input(false);
+  readonly touched  = input(false);
+
+  readonly touch = output();
 
   readonly controlInvalid =
     computed(() =>
@@ -39,7 +40,7 @@ export abstract class FormSignalInputBaseDirective {
   abstract controlChanged(event : Event): void;
 
   controlTouched() {
-    this.touched.set(true);
+    this.touch.emit();
   }
 
   focus() {
