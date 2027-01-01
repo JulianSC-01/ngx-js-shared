@@ -48,9 +48,6 @@ describe('FormA11yReactiveDirective', () => {
   });
 
   afterEach(() => {
-    mockClearErrors.mockClear();
-    mockCountErrors.mockClear();
-
     reactiveForm.reset();
   });
 

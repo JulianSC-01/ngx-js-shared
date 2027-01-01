@@ -2,7 +2,7 @@ import { DebugElement } from "@angular/core";
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { NgForm } from "@angular/forms";
 import { By } from "@angular/platform-browser";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { FormErrorHeaderComponent } from "../components/form-error-header/form-error-header.component";
 import { FormA11yDirective } from "./form-a11y.directive";
 import { FormA11yTemplateHostComponent } from "./spec/form-a11y-template.component";
@@ -45,11 +45,6 @@ describe('FormA11yTemplateDirective', () => {
     vi.spyOn(mockFormErrorHeader, 'countErrors');
 
     await fixture.whenStable();
-  });
-
-  afterEach(() => {
-    mockClearErrors.mockClear();
-    mockCountErrors.mockClear();
   });
 
   test('should create', () => {

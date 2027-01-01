@@ -7,6 +7,7 @@ This sample application demonstrates the common components contained in the JSSh
 2026-12-31 (22.0.0)
 
 - Upgrade to Angular 22
+- Update vitest to 5.1.2
 
 2026-10-27 (21.0.2)
 

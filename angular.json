@@ -93,7 +93,7 @@
               "projects/ngx-js-shared/**",
               "src/app/experimental/**"
             ],
-            "runnerConfig": "vitest-base.config.ts",
+            "runnerConfig": "vitest-base.config.mts",
             "watch": false
           }
         }
@@ -129,7 +129,7 @@
               "projects/ngx-js-shared/experimental/**",
               "projects/ngx-js-shared/src/lib/**/spec/*.component.ts"
             ],
-            "runnerConfig": "vitest-base.config.ts",
+            "runnerConfig": "vitest-base.config.mts",
             "tsConfig": "projects/ngx-js-shared/tsconfig.spec.json",
             "watch": false
           }

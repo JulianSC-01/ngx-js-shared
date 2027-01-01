@@ -24,13 +24,13 @@
     "@angular/cli": "~22.3.2",
     "@angular/compiler-cli": "~22.3.4",
     "@types/node": "~22.20.2",
-    "@vitest/coverage-istanbul": "~4.1.12",
-    "@vitest/coverage-v8": "~4.1.12",
+    "@vitest/coverage-istanbul": "~5.1.2",
+    "@vitest/coverage-v8": "~5.1.2",
     "baseline-browser-mapping": "~2.11.23",
     "bootstrap": "~5.3.8",
     "jsdom": "~29.0.2",
     "typescript": "~6.0.3",
-    "vitest": "~4.1.12"
+    "vitest": "~5.1.2"
   },
   "allowScripts": {
     "@parcel/watcher": false,
