@@ -1,4 +1,7 @@
-import { booleanAttribute, computed, DestroyRef, Directive, ElementRef, inject, input, OnInit, signal, viewChild } from '@angular/core';
+import {
+  booleanAttribute, computed, DestroyRef, Directive, ElementRef,
+  inject, input, OnInit, Signal, signal
+} from '@angular/core';
 import { AbstractControl, ControlValueAccessor, FormControl, NgControl } from '@angular/forms';
 import { FormHelper } from '../../util/form.helper';
 
@@ -43,10 +46,8 @@ export abstract class FormInputBaseDirective
     computed(() => Object.keys(
       this.inputErrorMessages()).length > 0);
 
-  /* istanbul ignore start */
-  readonly input =
-    viewChild.required<ElementRef>('input');
-  /* istanbul ignore stop */
+  abstract readonly input:
+    Signal<ElementRef<HTMLElement>>;
 
   _onChange: any;
   _onTouched: any;
@@ -84,9 +85,7 @@ export abstract class FormInputBaseDirective
     this.controlDisabled.set(isDisabled);
   }
 
-  writeValue(obj: any) {
-    this.input().nativeElement.value = obj;
-  }
-
   abstract controlHasChanged(event: Event): void;
+
+  abstract writeValue(obj: any): void;
 }

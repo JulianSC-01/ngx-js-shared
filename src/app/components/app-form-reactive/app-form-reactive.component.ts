@@ -46,8 +46,8 @@ export class AppFormReactiveComponent {
   });
 
   public readonly addButton =
-    viewChild.required<ElementRef>(
-      'addButton');
+    viewChild.required<
+      ElementRef<HTMLButtonElement>>('addButton');
   public readonly textFields =
     viewChildren(FormInputTextComponent);
 

@@ -19,7 +19,8 @@ export class AlertComponent {
 
   /* istanbul ignore start */
   readonly alert =
-    viewChild.required<ElementRef>('alert');
+    viewChild.required<
+      ElementRef<HTMLDivElement>>('alert');
   /* istanbul ignore stop */
 
   focus() {

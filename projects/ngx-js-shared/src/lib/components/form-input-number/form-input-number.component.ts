@@ -1,4 +1,4 @@
-import { Component, input, numberAttribute } from '@angular/core';
+import { Component, ElementRef, input, numberAttribute, viewChild } from '@angular/core';
 import { FormErrorFeedbackComponent } from '../form-error-feedback/form-error-feedback.component';
 import { FormInputBaseDirective } from '../form-input-base/form-input-base.directive';
 import { FormLabelComponent } from '../form-label/form-label.component';
@@ -31,6 +31,12 @@ export class FormInputNumberComponent
         numberAttribute(val, 1)
     });
 
+  /* istanbul ignore start */
+  readonly input =
+    viewChild.required<
+      ElementRef<HTMLInputElement>>('input');
+  /* istanbul ignore stop */
+
   controlHasChanged(event: Event) {
     const newValue =
       (<HTMLInputElement>event.target).
@@ -41,5 +47,9 @@ export class FormInputNumberComponent
     } else {
       this._onChange(newValue);
     }
+  }
+
+  writeValue(obj: any) {
+    this.input().nativeElement.value = obj;
   }
 }

@@ -19,7 +19,8 @@ export class PageHeaderComponent {
 
   /* istanbul ignore start */
   readonly header =
-    viewChild.required<ElementRef>('header');
+    viewChild.required<
+      ElementRef<HTMLHeadingElement>>('header');
   /* istanbul ignore stop */
 
   constructor() {
@@ -33,7 +34,7 @@ export class PageHeaderComponent {
       const header =
         untracked(this.header);
       const headerElement =
-        header.nativeElement as HTMLHeadingElement;
+        header.nativeElement;
 
       this.titleService.setTitle(
         this.pageTitle() === '' ?

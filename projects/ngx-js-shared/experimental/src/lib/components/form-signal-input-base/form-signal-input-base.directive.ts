@@ -34,7 +34,8 @@ export abstract class FormSignalInputBaseDirective {
 
   /* istanbul ignore start */
   readonly input =
-    viewChild.required<ElementRef>('input');
+    viewChild.required<
+      ElementRef<HTMLElement>>('input');
   /* istanbul ignore stop */
 
   abstract controlChanged(event : Event): void;
