@@ -46,11 +46,8 @@ export class AppFormSignalsComponent {
     signal(['01', '02', '03']);
 
   public readonly addButton =
-    viewChild.required<ElementRef>(
-      'addButton');
-  public readonly errorHeader =
-    viewChild.required(
-      FormSignalErrorHeaderComponent<SignalForm>);
+    viewChild.required<
+      ElementRef<HTMLButtonElement>>('addButton');
   public readonly textFields =
     viewChildren(FormSignalInputTextComponent);
 
@@ -86,8 +83,9 @@ export class AppFormSignalsComponent {
             form().reset();
             alert('Form submitted successfully!');
           },
-          onInvalid: () => {
-            this.errorHeader().focus();
+          onInvalid: (form) => {
+            form().errorSummary()[0].
+              fieldTree().focusBoundControl();
           }
         }
       }
